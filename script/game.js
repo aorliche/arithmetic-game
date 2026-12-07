@@ -493,6 +493,7 @@ class Game {
 		this.started = false;
 		this.currentMusic = 1;
 		this.backgrounds = [
+			'sancho', 'meeting', 'magic', 'billiards', 'hunt', 'speech',
 			'jetpack', 'disco', 'meat', 'gaming', 'science', 'soyuz',
 			'butterfly', 'abacus', 'wisdom', 'kitchen', 'river', 'trex'];
 		this.curBackgroundIdx = 0;
@@ -776,6 +777,12 @@ class Game {
 		loadImage(this.images, 'background-gaming', './image/background2/Gaming.png');
 		loadImage(this.images, 'background-science', './image/background2/Science.png');
 		loadImage(this.images, 'background-soyuz', './image/background2/CrocodileSoyuz.png');
+		loadImage(this.images, 'background-sancho', './image/background3/CowboySancho.png');
+		loadImage(this.images, 'background-meeting', './image/background3/RainyMeeting.png');
+		loadImage(this.images, 'background-magic', './image/background3/MagicShow.png');
+		loadImage(this.images, 'background-billiards', './image/background3/Billiards.png');
+		loadImage(this.images, 'background-hunt', './image/background3/DuckHunt.png');
+		loadImage(this.images, 'background-speech', './image/background3/StumpSpeech.png');
 		loadImage(this.images, 'heart', './image/heart.png');
 	}
 
