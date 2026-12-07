@@ -64,6 +64,15 @@ window.addEventListener('load', e => {
 		scratch.mouseout();
 	});
 
+	// Delete for scratchpad
+	$('#del-scratch').addEventListener('click', e => {
+		e.preventDefault();
+		const canv = scratch.canvas;
+		canv.dispatchEvent(new KeyboardEvent('keydown', {'key': 'Backspace'}));
+		canv.dispatchEvent(new KeyboardEvent('keydown', {'key': 'Backspace'}));
+		canv.focus();
+	});
+
 	const deleteButton = $('#delete');
 	deleteButton.addEventListener('click', e => {
 		e.preventDefault();
