@@ -1,8 +1,11 @@
 import {$, $$, numToHunString} from './util.js';
 import {Game} from './game.js';
+import {ScratchPad, Point} from './scratch.js';
 
 window.addEventListener('load', e => {
 	const canvas = $('#game-canvas');
+	const scratch = new ScratchPad($('#scratch-canvas'));
+	const scratchCb = $('#scratch-cb');
 	const game = new Game(canvas);
 	game.addCloud();
 	//game.selected = game.clouds.at(-1);
@@ -24,12 +27,42 @@ window.addEventListener('load', e => {
 				td.classList.remove('pink');
 			});
 			td.addEventListener('click', e => {
-				canvas.dispatchEvent(new KeyboardEvent('keydown', {'key': i.toString()}));
-				canvas.dispatchEvent(new KeyboardEvent('keydown', {'key': j.toString()}));
-				canvas.focus();
+				if (scratchCb.checked) {
+					const canv = scratch.canvas;
+					canv.dispatchEvent(new KeyboardEvent('keydown', {'key': i.toString()}));
+					canv.dispatchEvent(new KeyboardEvent('keydown', {'key': j.toString()}));
+					canv.focus();
+				} else {
+					canvas.dispatchEvent(new KeyboardEvent('keydown', {'key': i.toString()}));
+					canvas.dispatchEvent(new KeyboardEvent('keydown', {'key': j.toString()}));
+					canvas.focus();
+				}
 			});
 		}
 	}
+
+	// Key presses on scratchpad
+	scratch.canvas.addEventListener('keydown', e => {
+		if (scratch.keydown(e)) {
+			e.preventDefault();
+		}
+	});
+
+	// Mouse control of scratchpad
+	scratch.canvas.addEventListener('mousedown', e => {
+		const p = new Point(e.offsetX, e.offsetY);
+		scratch.mousedown(p);
+	});
+	scratch.canvas.addEventListener('mousemove', e => {
+		const p = new Point(e.offsetX, e.offsetY);
+		scratch.mousemove(p);
+	});
+	scratch.canvas.addEventListener('mouseup', e => {
+		scratch.mouseup();
+	});
+	scratch.canvas.addEventListener('mouseout', e => {
+		scratch.mouseout();
+	});
 
 	const deleteButton = $('#delete');
 	deleteButton.addEventListener('click', e => {
@@ -156,7 +189,7 @@ window.addEventListener('load', e => {
 	}
 
 	// Clear/set all mult choices
-	$('#clearAllChoices').addEventListener('click', e => {
+	/*$('#clearAllChoices').addEventListener('click', e => {
 		e.preventDefault();
 		$$('#multchoice input').forEach(cb => {
 			cb.checked = false;
@@ -169,5 +202,5 @@ window.addEventListener('load', e => {
 			cb.checked = true;
 			cb.dispatchEvent(new Event('change'));
 		});
-	});
+	});*/
 });

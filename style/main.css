@@ -3,7 +3,7 @@
 	src: url('./../font/HunimalSansv1.5.ttf');
 }
 
-#game-canvas {
+#game-canvas, #scratch-canvas {
 	border: 1px solid black;
 }
 
@@ -28,6 +28,10 @@
 #choices-div {
 	display: inline-block;
 	vertical-align: top;
+}
+
+#multchoice {
+	display: none;
 }
 
 #multchoice, #multchoice-num1, #multchoice-num2 {
